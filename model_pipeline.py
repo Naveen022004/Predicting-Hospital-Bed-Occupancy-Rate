@@ -25,6 +25,7 @@ numerical_pipeline = Pipeline([
 ])
 
 categorical_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='most_frequent')),
     ('encoder', OneHotEncoder(handle_unknown='ignore', sparse_output=False))
 ])
 
