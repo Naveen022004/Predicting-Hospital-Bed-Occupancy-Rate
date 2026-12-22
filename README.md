@@ -42,7 +42,7 @@ The research behind the project explores multiple machine learning and forecasti
 
 ### Web Application
 
-* Flask-based backend
+* Streamlit-based web application
 * Responsive HTML interface
 * Hospital information input form
 * Bed occupancy prediction
@@ -143,7 +143,7 @@ The model predicts:
 
 ### Web Development
 
-* Flask
+* Streamlit
 * HTML
 * CSS
 * JavaScript
@@ -220,16 +220,16 @@ pip install -r requirements.txt
 
 ## ▶️ Run the Application
 
-Start the Flask application:
+Start the Streamlit application:
 
 ```bash
-python app.py
+streamlit run app.py
 ```
 
 The application will run locally at:
 
 ```text
-http://127.0.0.1:5000/
+http://localhost:8501/
 ```
 
 Open the address in your browser.
@@ -302,7 +302,7 @@ The current web application uses a **Gradient Boosting Regressor** for occupancy
 
 ### 4. Prediction
 
-The Flask backend receives user inputs, constructs a Pandas DataFrame, passes it to the trained model, and returns the prediction.
+The Streamlit app receives user inputs, constructs a Pandas DataFrame, passes it to the trained model, and returns the prediction.
 
 ### 5. Visualization
 
