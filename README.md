@@ -6,7 +6,7 @@ A Streamlit application that estimates the **All Bed Occupancy Rate** from hospi
 
 ## Run locally
 
-Requires Python 3.14 (the deployment dependency set is pinned for Python 3.14).
+Requires Python 3.12 or newer. The pinned deployment dependencies are compatible with Python 3.14.
 
 ```bash
 git clone https://github.com/Naveen022004/Predicting-Hospital-Bed-Occupancy-Rate.git
