@@ -6,7 +6,7 @@ A Streamlit application that estimates the **All Bed Occupancy Rate** from hospi
 
 ## Run locally
 
-Requires Python 3.11.
+Requires Python 3.14 (the deployment dependency set is pinned for Python 3.14).
 
 ```bash
 git clone https://github.com/Naveen022004/Predicting-Hospital-Bed-Occupancy-Rate.git
@@ -17,7 +17,7 @@ python -m venv .venv
 Windows PowerShell:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 ```
 
 macOS/Linux:
@@ -37,10 +37,11 @@ streamlit run app.py
 ## Deploy on Streamlit Community Cloud
 
 1. Open [Streamlit Community Cloud](https://share.streamlit.io/).
-2. Create a new app and select this repository.
-3. Select branch `main`.
-4. Set **Main file path** to `app.py`.
-5. Deploy. The app installs the pinned dependencies in `requirements.txt`.
+2. Create or open the app connected to this repository.
+3. Select branch `main` and set **Main file path** to `app.py`.
+4. Deploy or reboot the app to install the updated dependencies.
+
+Streamlit Community Cloud selects its Python version in the app's deployment settings. The `runtime.txt` file is only a runtime hint for hosting platforms that support it; it does not override the Python version selected by Streamlit Community Cloud.
 
 Keep `Dataset.csv` in the repository root. The application trains and caches its model from this dataset at startup, so it does not depend on the committed `model.pkl` being compatible with the cloud Python environment.
 
@@ -76,8 +77,8 @@ Keep `Dataset.csv` in the repository root. The application trains and caches its
 - `train_model.py` — optional local model training script that writes `model.pkl`.
 - `model_pipeline.py` — legacy training entry point.
 - `ML_Project.ipynb` — exploratory project notebook.
-- `requirements.txt` — pinned deployment dependencies.
-- `runtime.txt` — Python runtime for supported hosting platforms.
+- `requirements.txt` — pinned Python 3.14-compatible deployment dependencies.
+- `runtime.txt` — Python runtime hint for hosting platforms that support it.
 
 ## Train a local model file (optional)
 
