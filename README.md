@@ -1,93 +1,235 @@
 # 🏥 Hospital Bed Occupancy Rate Predictor
 
-A Streamlit application that estimates the **All Bed Occupancy Rate** from hospital capacity, ICU, and demographic inputs using a scikit-learn Gradient Boosting regression pipeline.
+An interactive **machine-learning web application** that estimates a hospital's overall bed occupancy rate from hospital capacity, ICU utilization, and demographic information. Built with **Python, Streamlit, Pandas, and scikit-learn**.
 
-> **Important:** This is an educational prototype. It is not a clinical tool and must not be used to make real-world patient-care, staffing, or bed-allocation decisions without independent validation.
+<p align="center">
+  <a href="https://predicting-hospital-bed-occupancy-rate-hffyzzxqgb9wile5uyb7dn.streamlit.app/"><strong>🚀 Open Live App</strong></a>
+  &nbsp;•&nbsp;
+  <a href="https://github.com/Naveen022004/Predicting-Hospital-Bed-Occupancy-Rate"><strong>View Source Code</strong></a>
+</p>
 
-## Run locally
+> **Important:** This is an educational machine-learning prototype. Its predictions are not medical advice and must not be used for clinical decisions, staffing, or real-world bed allocation without rigorous independent validation.
 
-Requires Python 3.12 or newer. The pinned deployment dependencies are compatible with Python 3.14.
+---
+
+## 📌 Project overview
+
+Hospital bed occupancy is an important indicator of healthcare capacity. This project explores how structured hospital and demographic data can be used to estimate the **All Bed Occupancy Rate**.
+
+Users enter hospital capacity details, ICU occupancy, population information, and location-related fields. The application prepares the input, passes it through a trained regression pipeline, and displays the estimated occupancy rate.
+
+### What the application does
+
+- Accepts hospital capacity, ICU, demographic, and location inputs.
+- Trains a regression pipeline from the repository dataset.
+- Handles missing numeric and categorical values through preprocessing.
+- Encodes categorical inputs and handles previously unseen categories.
+- Displays the predicted occupancy rate and a visual progress indicator.
+- Caches the trained model during the Streamlit session.
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| Interactive dashboard | Browser-based interface built with Streamlit |
+| Machine learning | Gradient Boosting Regressor |
+| Data preprocessing | Median and most-frequent-value imputation |
+| Feature transformation | Standard scaling and one-hot encoding |
+| Unseen categories | Encoder ignores categories not seen during training |
+| Input validation | Checks population relationships and required text fields |
+| Prediction display | Shows the estimated occupancy as a percentage |
+| Cached model | Reuses the trained model during the app session |
+
+## 🧠 Machine-learning workflow
+
+The application uses a scikit-learn `Pipeline` with a `ColumnTransformer` to keep preprocessing and prediction together.
+
+```text
+Dataset.csv
+    │
+    ▼
+Select model features and target
+    │
+    ▼
+Convert numeric columns and remove rows
+with missing target values
+    │
+    ▼
+Preprocessing
+    ├── Numeric: median imputation → standard scaling
+    └── Categorical: most-frequent imputation → one-hot encoding
+    │
+    ▼
+Gradient Boosting Regressor
+    │
+    ▼
+Trained prediction pipeline
+    │
+    ▼
+Streamlit input form
+    │
+    ▼
+Predicted All Bed Occupancy Rate
+```
+
+### Model details
+
+| Component | Implementation |
+|---|---|
+| Learning task | Regression |
+| Estimator | `GradientBoostingRegressor` |
+| Random state | `42` |
+| Numeric missing values | Median imputation |
+| Numeric scaling | `StandardScaler` |
+| Categorical missing values | Most-frequent imputation |
+| Categorical encoding | `OneHotEncoder(handle_unknown="ignore")` |
+| Target column | `All Bed Occupancy Rate` |
+
+**Note:** No accuracy, MAE, or R² score is claimed here. Model performance should be reported only after a reproducible train/test evaluation.
+
+## 📊 Input features
+
+The model uses the following columns from `Dataset.csv`.
+
+### Numeric features
+
+| Feature | Meaning |
+|---|---|
+| Staffed All Beds | Number of staffed hospital beds |
+| Staffed ICU Beds | Number of staffed intensive-care beds |
+| Licensed All Beds | Number of licensed hospital beds |
+| ICU Bed Occupancy Rate | ICU occupancy rate, represented from 0 to 1 |
+| Population | Total population |
+| Population (20+) | Population aged 20 and above |
+| Population (65+) | Population aged 65 and above |
+
+### Categorical features
+
+| Feature | Meaning |
+|---|---|
+| State | State code |
+| County Name | County name |
+| ICU Bed Source | Source/category for ICU bed information |
+
+**Prediction target:** `All Bed Occupancy Rate` — the overall hospital bed occupancy rate estimated by the regression model.
+
+## 🛠️ Technology stack
+
+- **Language:** Python
+- **Web application:** Streamlit
+- **Data processing:** Pandas, NumPy
+- **Machine learning:** scikit-learn
+- **Model persistence (optional local training):** Joblib
+- **Numerical computing:** SciPy
+
+## 🚀 Run the project locally
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Naveen022004/Predicting-Hospital-Bed-Occupancy-Rate.git
 cd Predicting-Hospital-Bed-Occupancy-Rate
-python -m venv .venv
 ```
 
-Windows PowerShell:
+### 2. Create a virtual environment
+
+**Windows PowerShell**
 
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-macOS/Linux:
+**macOS / Linux**
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install and launch:
+### 3. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+### 4. Start the Streamlit application
+
+```bash
 streamlit run app.py
 ```
 
-## Deploy on Streamlit Community Cloud
+Streamlit will provide a local URL (usually `http://localhost:8501`) where you can use the application.
 
-1. Open [Streamlit Community Cloud](https://share.streamlit.io/).
-2. Create or open the app connected to this repository.
-3. Select branch `main` and set **Main file path** to `app.py`.
-4. Deploy or reboot the app to install the updated dependencies.
+## ☁️ Deployment
 
-Streamlit Community Cloud selects its Python version in the app's deployment settings. The `runtime.txt` file is only a runtime hint for hosting platforms that support it; it does not override the Python version selected by Streamlit Community Cloud.
+This project can be deployed using [Streamlit Community Cloud](https://share.streamlit.io/).
 
-Keep `Dataset.csv` in the repository root. The application trains and caches its model from this dataset at startup, so it does not depend on the committed `model.pkl` being compatible with the cloud Python environment.
+1. Sign in to Streamlit Community Cloud.
+2. Connect your GitHub account if prompted.
+3. Select this repository: `Naveen022004/Predicting-Hospital-Bed-Occupancy-Rate`.
+4. Choose the `main` branch.
+5. Set the main file path to `app.py`.
+6. Ensure the deployment's Python version is compatible with the pinned packages in `requirements.txt`.
+7. Deploy the application.
 
-## Features
+**Deployment note:** Keep `Dataset.csv` in the repository root. The Streamlit app trains its model from this dataset when the app starts; it does not need to load the optional `model.pkl` file.
 
-- Gradient Boosting regression.
-- Median imputation and standard scaling for numeric features.
-- Most-frequent imputation and one-hot encoding for categorical features.
-- Handles previously unseen state, county, and ICU source categories.
-- Validates user inputs and displays the predicted occupancy rate.
+## 📁 Repository structure
 
-## Model inputs
+```text
+Predicting-Hospital-Bed-Occupancy-Rate/
+│
+├── app.py                 # Streamlit interface and cached model training
+├── Dataset.csv            # Dataset used to train the prediction model
+├── train_model.py         # Optional script to train and save model.pkl
+├── model_pipeline.py      # Additional/legacy model training entry point
+├── ML_Project.ipynb       # Exploratory machine-learning notebook
+├── requirements.txt       # Python package dependencies
+├── runtime.txt            # Runtime hint for supported hosting platforms
+└── README.md              # Project documentation
+```
 
-| Input | Description |
-|---|---|
-| Staffed All Beds | Number of staffed hospital beds |
-| Staffed ICU Beds | Number of staffed ICU beds |
-| Licensed All Beds | Number of licensed beds |
-| ICU Bed Occupancy Rate | ICU occupancy rate, from 0 to 1 |
-| Population | Total population |
-| Population (20+) | Population aged 20 and above |
-| Population (65+) | Population aged 65 and above |
-| State | State code |
-| County Name | County name |
-| ICU Bed Source | Source of ICU bed information |
+## 🧪 Optional: train and save a model file
 
-**Target:** `All Bed Occupancy Rate`.
-
-## Project files
-
-- `app.py` — Streamlit interface and cached model training.
-- `Dataset.csv` — training dataset.
-- `train_model.py` — optional local model training script that writes `model.pkl`.
-- `model_pipeline.py` — legacy training entry point.
-- `ML_Project.ipynb` — exploratory project notebook.
-- `requirements.txt` — pinned Python 3.14-compatible deployment dependencies.
-- `runtime.txt` — Python runtime hint for hosting platforms that support it.
-
-## Train a local model file (optional)
+The Streamlit application trains from `Dataset.csv` automatically. If you also want to generate a local serialized model file, run:
 
 ```bash
 python train_model.py
 ```
 
-The Streamlit app trains from `Dataset.csv` itself and does not load this optional pickle file.
+This creates `model.pkl` in the project directory. The current Streamlit app does not load this file; it builds and caches its own pipeline from the dataset.
 
-## Disclaimer
+## 🔍 Validation and responsible use
 
-Predictions are estimates from historical data and may not generalize to a particular hospital or current conditions. Validate the dataset, model performance, and operational suitability before any real-world use.
+Before using this model beyond a learning demonstration, consider:
+
+- Evaluating it with a held-out test set or cross-validation.
+- Reporting regression metrics such as MAE, RMSE, and R².
+- Checking for data leakage and duplicate or time-related records.
+- Testing how well it generalizes across hospitals, counties, and time periods.
+- Reviewing dataset provenance, freshness, representativeness, and missing-data patterns.
+- Assessing prediction errors with qualified healthcare and data-science professionals.
+
+The displayed occupancy estimate is a model output, not a live hospital status, operational alert, or guarantee of future occupancy.
+
+## 🔮 Possible future improvements
+
+- Add a reproducible model evaluation and metrics report.
+- Add exploratory data analysis and feature-importance visualizations.
+- Compare Gradient Boosting with other regression algorithms.
+- Add automated data-quality checks and dataset documentation.
+- Improve monitoring for data drift and model performance.
+- Add tests for preprocessing, input validation, and prediction behavior.
+
+## 👨‍💻 Author
+
+**Naveen Sindhu**
+
+- GitHub: [@Naveen022004](https://github.com/Naveen022004)
+- Repository: [Predicting-Hospital-Bed-Occupancy-Rate](https://github.com/Naveen022004/Predicting-Hospital-Bed-Occupancy-Rate)
+
+## 📄 License
+
+No license information is specified here. Check the repository for a `LICENSE` file before reusing, modifying, or distributing this project.
